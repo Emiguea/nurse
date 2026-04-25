@@ -118,6 +118,11 @@
               <span style="color: #67c23a">¥{{ formatNumber(scope.row.performanceSalary) }}</span>
             </template>
           </el-table-column>
+          <el-table-column prop="nightShiftBonus" label="夜班补贴" min-width="100">
+            <template #default="scope">
+              <span style="color: #e6a23c">¥{{ formatNumber(scope.row.nightShiftBonus) }}</span>
+            </template>
+          </el-table-column>
           <el-table-column prop="attendanceDays" label="出勤天数" min-width="90" />
           <el-table-column prop="nightShiftCount" label="夜班次数" min-width="90">
             <template #default="scope">

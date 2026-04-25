@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS salary_record (
     month INT NOT NULL COMMENT '月份',
     base_salary DECIMAL(10,2) DEFAULT 0 COMMENT '基本工资',
     performance_salary DECIMAL(10,2) DEFAULT 0 COMMENT '绩效工资',
+    night_shift_bonus DECIMAL(10,2) DEFAULT 0 COMMENT '夜班补贴',
     attendance_days INT DEFAULT 0 COMMENT '实际出勤天数',
     night_shift_count INT DEFAULT 0 COMMENT '夜班次数',
     total_salary DECIMAL(10,2) DEFAULT 0 COMMENT '实发工资',
@@ -65,6 +66,8 @@ CREATE TABLE IF NOT EXISTS salary_record (
     INDEX idx_year_month (year, month),
     INDEX idx_nurse_id (nurse_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='薪资记录表';
+
+ALTER TABLE salary_record ADD COLUMN IF NOT EXISTS night_shift_bonus DECIMAL(10,2) DEFAULT 0 COMMENT '夜班补贴' AFTER performance_salary;
 
 INSERT INTO nurse (nurse_no, name, gender, phone, title, work_years, base_salary, status) VALUES
 ('N001', '张三', 0, '13800138001', '护士', 3, 5000.00, 1),

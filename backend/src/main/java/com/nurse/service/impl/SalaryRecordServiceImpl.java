@@ -100,7 +100,8 @@ public class SalaryRecordServiceImpl extends ServiceImpl<SalaryRecordMapper, Sal
             record.setYear(year);
             record.setMonth(month);
             record.setBaseSalary(nurse.getBaseSalary());
-            record.setPerformanceSalary(performanceSalary.add(nightShiftBonus));
+            record.setPerformanceSalary(performanceSalary);
+            record.setNightShiftBonus(nightShiftBonus);
             record.setAttendanceDays(summary.getAttendanceDays());
             record.setNightShiftCount(summary.getNightShiftCount());
             record.setTotalSalary(totalSalary);
@@ -221,6 +222,7 @@ public class SalaryRecordServiceImpl extends ServiceImpl<SalaryRecordMapper, Sal
                     vo.setWorkYears(nurse != null ? nurse.getWorkYears() : 0);
                     vo.setBaseSalary(record.getBaseSalary());
                     vo.setPerformanceSalary(record.getPerformanceSalary());
+                    vo.setNightShiftBonus(record.getNightShiftBonus());
                     vo.setAttendanceDays(record.getAttendanceDays());
                     vo.setNightShiftCount(record.getNightShiftCount());
                     vo.setTotalSalary(record.getTotalSalary());
@@ -275,6 +277,10 @@ public class SalaryRecordServiceImpl extends ServiceImpl<SalaryRecordMapper, Sal
         @ExcelProperty("绩效工资(元)")
         @ColumnWidth(15)
         private BigDecimal performanceSalary;
+
+        @ExcelProperty("夜班补贴(元)")
+        @ColumnWidth(15)
+        private BigDecimal nightShiftBonus;
 
         @ExcelProperty("实际出勤天数")
         @ColumnWidth(14)

@@ -19,6 +19,7 @@ public class SalaryRecord {
     private Integer month;
     private BigDecimal baseSalary;
     private BigDecimal performanceSalary;
+    private BigDecimal nightShiftBonus;
     private Integer attendanceDays;
     private Integer nightShiftCount;
     private BigDecimal totalSalary;
